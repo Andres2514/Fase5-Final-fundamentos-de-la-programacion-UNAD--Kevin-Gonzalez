@@ -1,0 +1,36 @@
+print("Kevin Andrey Gonzalez Caro- Grupo 213022_950- Ingenieria en inteligencia artificial y ciencia de Datos-")
+
+
+HORAS_LABORALES_COLOMBIA = 42
+
+#1. Matriz: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+horas_trabajadas = [
+    ["Kevin Gonzalez",    8, 9, 8, 10, 18],
+    ["Rubiela Gonzalez", 8, 8, 8, 8, 7],
+    ["Dana Mendienta",  9, 12, 9, 8, 9],
+    ["Pedro Uriel",  6, 7, 8, 8, 6],
+]
+
+#2. Funcion para calcular las horas de las matriz y clasificar su estado.
+
+def calcular_jornada(registro):
+    
+    nombre = registro[0]
+    total = sum(registro[1:])  # suma Lunes a Viernes
+
+    if total > HORAS_LABORALES_COLOMBIA:
+        clasificacion = "Sobretiempo, se deben pagar horas extras"
+    else:
+        clasificacion = "Horario normal, no se deben pagar horas extras"
+
+    return nombre, total, clasificacion
+
+#3. organizacion de los datos como salida
+
+def main():
+    for fila in horas_trabajadas:
+        nombre, total, clasificacion = calcular_jornada(fila)
+        print(f"Recurso: {nombre} | Total semanal: {total} h | Jornada: {clasificacion}")
+
+
+main()
